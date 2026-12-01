@@ -1,29 +1,23 @@
 import type { Metadata } from "next";
-import { Roboto } from "next/font/google";
+import { SiteFooter } from "@/components/SiteFooter";
 import "./globals.css";
 
-
-const roboto = Roboto({
-  weight: ["400", "500", "700"],
-  subsets: ["latin"],
-  variable: "--font-roboto",     
-});
-
 export const metadata: Metadata = {
-  title: "ЕМ-ГРУПП автоматизация",
-  description: "Услуги в области автоматизации и метрологии",
+  title: {
+    default: "ЕМ ГРУПП — промышленная автоматизация и метрология в Тюмени",
+    template: "%s | ЕМ ГРУПП",
+  },
+  description: "Поставка ПЛК и датчиков, проектирование и сборка шкафов автоматики, поверка и калибровка средств измерений. ЕМ ГРУПП, Тюмень.",
   icons: "/favicon.ico",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body className={`${roboto.variable} antialiased`}>
+    <html lang="ru">
+      <body>
+        <a className="skip-link" href="#main">К содержанию</a>
         {children}
+        <SiteFooter />
       </body>
     </html>
   );
