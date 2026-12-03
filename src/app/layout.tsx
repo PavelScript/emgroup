@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { businessData } from "@/app/seo";
 import { SiteFooter } from "@/components/SiteFooter";
 import "./globals.css";
 
@@ -18,6 +19,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <a className="skip-link" href="#main">К содержанию</a>
         {children}
         <SiteFooter />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(businessData).replace(/</g, "\\u003c") }}
+        />
       </body>
     </html>
   );

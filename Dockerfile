@@ -13,6 +13,7 @@ RUN npm ci && npm cache clean --force
 COPY . .
 
 # Собираем Next.js приложение
+ARG SITE_URL
 RUN npm run build
 
 # Этап 2: production

@@ -20,10 +20,12 @@ type ServicePageProps = {
   groups: ServiceGroup[];
   inquiry: string;
   requestDetails: string;
+  actionLabel: string;
+  relatedAction: { href: string; label: string };
 };
 
 export default function ServicePage({
-  active, label, title, description, image, imageAlt, groups, inquiry, requestDetails,
+  active, label, title, description, image, imageAlt, groups, inquiry, requestDetails, actionLabel, relatedAction,
 }: ServicePageProps) {
   return (
     <>
@@ -40,7 +42,10 @@ export default function ServicePage({
               )}
               <h1 id="service-title">{title}</h1>
               <p>{description}</p>
-              <a className="button button-primary" href="#contacts">Обсудить задачу</a>
+              <div className="actions">
+                <a className="button button-primary" href="#contacts">{actionLabel}</a>
+                <Link className="button button-outline" href={relatedAction.href}>{relatedAction.label}</Link>
+              </div>
             </div>
             <div className="service-hero-photo">
               <Image src={image} alt={imageAlt} fill priority sizes="(max-width: 760px) 100vw, 43vw" />

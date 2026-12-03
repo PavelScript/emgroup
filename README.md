@@ -35,3 +35,13 @@ The easiest way to deploy your Next.js app is to use the [Vercel Platform](https
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
 # emgroup
+
+## Публичный адрес и индексация
+
+При сборке укажите внешний адрес сайта в `SITE_URL`, например `https://example.com`. Используйте адрес, по которому заказчики открывают сайт, без пути и параметров.
+
+```bash
+docker build --build-arg SITE_URL=https://example.com -t itspisha97pa/emgroup:latest .
+```
+
+Этот адрес используется в canonical, Open Graph, `robots.txt` и `sitemap.xml`. После публикации отправьте `/sitemap.xml` в Яндекс Вебмастер и Google Search Console. При сборке без `SITE_URL` сайт работает, а ссылки на публичный домен не формируются.
