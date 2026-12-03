@@ -3,17 +3,13 @@ import Link from "next/link";
 import Header from "@/components/Header/Header";
 import { ContactSection } from "@/components/SiteFooter";
 import { pageMetadata } from "@/app/seo";
-
-const workshopPhoto = {
-  path: "/equipment/hero.webp",
-  alt: "Оператор работает с сенсорной панелью промышленного станка",
-};
+import { operatorPhoto } from "@/app/company";
 
 export const metadata = pageMetadata({
   path: "/services",
   title: "Услуги КИП и промышленной автоматизации в Тюмени",
   description: "Поверка КИП, проектирование, сборка, пусконаладка и обслуживание шкафов управления, подбор и поставка датчиков, ПЛК и комплектующих.",
-  image: workshopPhoto,
+  image: operatorPhoto,
 });
 
 const services = [
@@ -47,7 +43,7 @@ export default function ServicesPage() {
       <main id="main">
         <section className="home-hero" aria-labelledby="hero-title">
           <div className="hero-visual">
-            <Image src={workshopPhoto.path} alt={workshopPhoto.alt} fill priority sizes="(max-width: 760px) 100vw, 55vw" />
+            <Image src={operatorPhoto.path} alt={operatorPhoto.alt} fill priority sizes="(max-width: 760px) 100vw, 55vw" />
           </div>
           <div className="shell hero-layout">
             <div className="hero-content">

@@ -1,16 +1,12 @@
 import ServicePage from "@/components/ServicePage";
 import { pageMetadata } from "@/app/seo";
-
-const cabinetPhoto = {
-  path: "/equipment/cabinet.webp",
-  alt: "Контроллеры и электромонтажные компоненты внутри шкафа автоматики",
-};
+import { operatorPhoto } from "@/app/company";
 
 export const metadata = pageMetadata({
   path: "/asutp",
   title: "Сборка, ПНР и обслуживание шкафов автоматики в Тюмени",
   description: "Проектирование и сборка шкафов управления, пусконаладочные работы (ПНР), диагностика и обслуживание действующих шкафов автоматики в Тюмени.",
-  image: cabinetPhoto,
+  image: operatorPhoto,
 });
 
 const groups = [
@@ -87,8 +83,8 @@ export default function AutomationPage() {
       label="Автоматизация"
       title="Сборка и наладка шкафов автоматики"
       description="Проектируем и собираем шкафы управления, выполняем пусконаладочные работы (ПНР), обслуживаем и модернизируем действующие системы автоматизации."
-      image={cabinetPhoto.path}
-      imageAlt={cabinetPhoto.alt}
+      image={operatorPhoto.path}
+      imageAlt={operatorPhoto.alt}
       groups={groups}
       inquiry="Запрос по шкафам автоматики и ПНР"
       requestDetails="Опишите объект и нужные работы: сборка, пусконаладка, обслуживание или модернизация. Для нового шкафа приложите техническое задание или схему, если они есть. Для диагностики укажите модели компонентов и симптомы сбоя."

@@ -12,6 +12,11 @@ export function emailLink(subject: string) {
   return `mailto:${company.email}?subject=${encodeURIComponent(subject)}`;
 }
 
+export const operatorPhoto = {
+  path: "/equipment/hero.webp",
+  alt: "Оператор работает с сенсорной панелью промышленного станка",
+};
+
 export const photoCredits = [
   {
     title: "Оператор у панели управления",
