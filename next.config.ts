@@ -4,6 +4,9 @@ const nextConfig: NextConfig = {
   /* config options here */
   allowedDevOrigins: ['*'],
   output: 'standalone',
+  async redirects() {
+    return [{ source: '/metrology', destination: '/', permanent: true }];
+  },
 };
 
 export default nextConfig;

@@ -11,14 +11,15 @@ export function Brand() {
   );
 }
 
-export default function Header({ active }: { active?: "automation" | "metrology" }) {
+export default function Header({ active }: { active?: "automation" | "metrology" | "services" }) {
   return (
     <header className="site-header">
       <div className="shell header-layout">
         <Brand />
         <nav className="navigation" aria-label="Основная навигация">
+          <Link href="/" aria-current={active === "metrology" ? "page" : undefined}>Метрология</Link>
           <Link href="/asutp" aria-current={active === "automation" ? "page" : undefined}>Автоматизация</Link>
-          <Link href="/metrology" aria-current={active === "metrology" ? "page" : undefined}>Метрология</Link>
+          <Link href="/services" aria-current={active === "services" ? "page" : undefined}>Все услуги</Link>
           <a href="#contacts">Контакты</a>
         </nav>
         <a className="header-phone" href={company.phoneHref}>{company.phone}</a>

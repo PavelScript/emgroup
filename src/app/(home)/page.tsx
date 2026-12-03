@@ -1,93 +1,57 @@
-import Image from "next/image";
-import Link from "next/link";
-import Header from "@/components/Header/Header";
-import { ContactSection } from "@/components/SiteFooter";
+import type { Metadata } from "next";
+import ServicePage from "@/components/ServicePage";
 
-const services = [
+export const metadata: Metadata = {
+  title: "Поверка, калибровка и поставка датчиков",
+  description: "Метрологические услуги в Тюмени. Поверка и калибровка приборов для измерения давления, температуры, уровня и расхода, поставка датчиков.",
+};
+
+const groups = [
   {
-    title: "ПЛК и компоненты",
-    description: "Подбираем и поставляем контроллеры, панели оператора, частотные преобразователи и модули ввода-вывода.",
-    image: "/equipment/plc.webp",
-    alt: "Промышленный контроллер Siemens SIMATIC",
-    href: "/asutp#components",
+    id: "instruments",
+    title: "Средства измерений",
+    items: [
+      {
+        title: "Давление",
+        description: "Датчики избыточного и абсолютного давления.",
+      },
+      {
+        title: "Температура",
+        description: "Преобразователи ТСП и ТХА, термотрансмиттеры.",
+      },
+      {
+        title: "Уровень",
+        description: "Радарные, ультразвуковые и гидростатические уровнемеры.",
+      },
+      {
+        title: "Расход",
+        description: "Электромагнитные, массовые и вихревые расходомеры.",
+      },
+    ],
   },
   {
-    title: "Шкафы автоматики",
-    description: "Проектируем и собираем шкафы управления, разрабатываем ПО и выполняем пусконаладку.",
-    image: "/equipment/cabinet.webp",
-    alt: "Компоненты внутри шкафа автоматики",
-    href: "/asutp#cabinets",
-  },
-  {
-    title: "Метрология",
-    description: "Поверяем и калибруем средства измерений давления, температуры, уровня и расхода. Поставляем датчики.",
-    image: "/equipment/sensor.webp",
-    alt: "Промышленный преобразователь давления Siemens",
-    href: "/metrology",
+    id: "verification",
+    title: "Метрологические услуги",
+    items: [
+      { title: "Первичная и периодическая поверка" },
+      { title: "Калибровка датчиков" },
+      { title: "Подготовка к поверке" },
+      { title: "Консультации и поставка датчиков" },
+    ],
   },
 ];
 
-export default function Home() {
+export default function MetrologyPage() {
   return (
-    <>
-      <Header />
-      <main id="main">
-        <section className="home-hero" aria-labelledby="hero-title">
-          <div className="hero-visual">
-            <Image src="/equipment/hero.webp" alt="Оператор работает с сенсорной панелью промышленного станка" fill priority sizes="(max-width: 760px) 100vw, 55vw" />
-          </div>
-          <div className="shell hero-layout">
-            <div className="hero-content">
-              <p className="eyebrow">Инженерная компания · Тюмень</p>
-              <h1 id="hero-title">Промышленная автоматизация <span>и метрология</span></h1>
-              <p className="hero-description">Поставляем оборудование, проектируем шкафы управления и проводим поверку средств измерений.</p>
-              <div className="actions">
-                <a className="button button-primary" href="#contacts">Обсудить задачу</a>
-                <a className="button button-outline" href="#services">Смотреть услуги</a>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section id="services" className="section shell" aria-labelledby="services-title">
-          <div className="section-heading">
-            <div>
-              <p className="eyebrow">Направления работы</p>
-              <h2 id="services-title">Услуги и оборудование</h2>
-            </div>
-            <p>Для новых объектов и модернизации действующих систем.</p>
-          </div>
-          <div className="service-grid">
-            {services.map((service) => (
-              <Link className="service-card" href={service.href} key={service.title}>
-                <div className="card-photo">
-                  <Image src={service.image} alt={service.alt} fill sizes="(max-width: 700px) 100vw, 33vw" />
-                </div>
-                <div className="card-content">
-                  <h3>{service.title}</h3>
-                  <p>{service.description}</p>
-                  <span className="card-link">Подробнее</span>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </section>
-
-        <section className="brand-strip" aria-label="Производители контроллеров">
-          <div className="shell brand-strip-layout">
-            <p>Подбираем контроллеры</p>
-            <ul>
-              <li>Siemens</li>
-              <li>Schneider Electric</li>
-              <li>Allen-Bradley</li>
-              <li>B&amp;R</li>
-              <li>Yokogawa</li>
-            </ul>
-          </div>
-        </section>
-
-        <ContactSection />
-      </main>
-    </>
+    <ServicePage
+      active="metrology"
+      title="Поверка и калибровка приборов"
+      description="Работаем со средствами измерений давления, температуры, уровня и расхода. Подбираем и поставляем промышленные датчики."
+      image="/equipment/sensor.webp"
+      imageAlt="Преобразователь давления Siemens с цифровым индикатором"
+      groups={groups}
+      inquiry="Запрос по метрологическим услугам"
+      requestDetails="Укажите модель и количество приборов, диапазон измерений, нужную услугу и желаемый срок. Для подбора датчиков добавьте сведения об условиях эксплуатации."
+    />
   );
 }

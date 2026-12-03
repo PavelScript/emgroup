@@ -12,7 +12,7 @@ type ServiceGroup = {
 
 type ServicePageProps = {
   active: "automation" | "metrology";
-  label: string;
+  label?: string;
   title: string;
   description: string;
   image: string;
@@ -32,10 +32,12 @@ export default function ServicePage({
         <section className={`service-hero service-hero-${active}`} aria-labelledby="service-title">
           <div className="shell service-hero-layout">
             <div className="service-hero-copy">
-              <nav className="breadcrumbs" aria-label="Путь к странице">
-                <Link href="/">Главная</Link>
-                <span aria-current="page">{label}</span>
-              </nav>
+              {label && (
+                <nav className="breadcrumbs" aria-label="Путь к странице">
+                  <Link href="/">Главная</Link>
+                  <span aria-current="page">{label}</span>
+                </nav>
+              )}
               <h1 id="service-title">{title}</h1>
               <p>{description}</p>
               <a className="button button-primary" href="#contacts">Обсудить задачу</a>
