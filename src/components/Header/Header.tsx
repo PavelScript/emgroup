@@ -5,8 +5,7 @@ import { company } from "@/app/company";
 export function Brand() {
   return (
     <Link className="brand" href="/" aria-label="ЕМ ГРУПП, главная страница">
-      <Image src="/emlogo-small.webp" alt="" width={46} height={46} />
-      <span className="brand-name">{company.name}</span>
+      <Image src="/emgroup-logo.svg" alt="" width={518} height={100} />
     </Link>
   );
 }

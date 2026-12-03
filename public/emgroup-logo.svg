@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="518" height="100" viewBox="0 0 518 100" role="img" aria-labelledby="logo-title">
+  <title id="logo-title">ЕМ ГРУПП</title>
+  <g fill="#10282f">
+    <path d="M0 0h94v23H23v15h56v23H23v16h83v23H0z"/>
+    <path d="M131 39 164 0h24v100h-23V38l-34 38-15-17z"/>
+    <path d="M216 24h32v10h-21v8h18v9h-18v9h21v10h-32z"/>
+    <path d="M253 24h11l12 19 12-19h11v46h-11V44l-9 16h-6l-9-16v26h-11z"/>
+    <path d="M319 24h29v10h-18v36h-11z"/>
+    <path fill-rule="evenodd" d="M352 24h18c11 0 18 6 18 16s-7 16-18 16h-7v14h-11zm11 10v12h7c4 0 7-2 7-6s-3-6-7-6z"/>
+    <path d="M389 24h12l10 20 7-20h12l-15 35c-4 9-10 13-21 11l2-10c5 1 7 0 9-4v-1z"/>
+    <path d="M434 24h38v46h-11V34h-16v36h-11z"/>
+    <path d="M479 24h38v46h-11V34h-16v36h-11z"/>
+  </g>
+  <path fill="#176957" d="M97 2l34 37-15 20-19-21z"/>
+  <path fill="#124b43" d="m116 59 15-20v37z"/>
+</svg>

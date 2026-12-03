@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     template: "%s | ЕМ ГРУПП",
   },
   description: "Поставка ПЛК и датчиков, проектирование и сборка шкафов автоматики, поверка и калибровка средств измерений. ЕМ ГРУПП, Тюмень.",
-  icons: "/favicon.ico",
+  icons: { icon: { url: "/emgroup-icon.svg", type: "image/svg+xml" } },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
